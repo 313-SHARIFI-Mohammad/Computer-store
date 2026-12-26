@@ -1,127 +1,60 @@
-import { useEffect, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
-import { NAV, SHOP, whatsapp } from "../data/site";
-import { btnGold } from "../data/ui";
+import { useState } from "react";
+import { Link, NavLink } from "react-router-dom";
+import Brand from "./Brand";
+import SearchBar from "./SearchBar";
+
+const LINKS = [
+  ["خانه", "/"],
+  ["مجموعه", "/collection"],
+  ["درباره ما", "/about"],
+  ["تماس", "/contact"],
+];
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
-  const [solid, setSolid] = useState(() => window.scrollY > 40);
-  const { pathname } = useLocation();
-  const isHome = pathname === "/";
-  const light = isHome && !solid && !open;
-
-  useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const goTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
-
-  const linkClass = ({ isActive }) =>
-    `relative text-sm font-medium transition hover:text-gold ${
-      isActive ? "text-gold" : light ? "text-white/90" : "text-ink/80"
-    }`;
-
+  const [menu, setMenu] = useState(false);
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ${
-        light
-          ? "bg-transparent"
-          : "border-b border-ink/10 bg-cream/90 shadow-sm backdrop-blur"
-      }`}
-    >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4">
-        <Link
-          to="/"
-          className="flex items-center gap-3"
-          onClick={() => {
-            setOpen(false);
-            goTop();
-          }}
-        >
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-gold font-display text-lg font-black text-ink">
-            آ
-          </span>
-          <span
-            className={`font-display text-xl font-black ${
-              light ? "text-white" : "text-ink"
-            }`}
-          >
-            {SHOP}
-            <span className="text-gold">.</span>
-          </span>
-        </Link>
-
-        <div className="hidden items-center gap-9 md:flex">
-          {NAV.map((item) => (
+    <header className="sticky top-0 z-30 border-b border-neutral-800 bg-neutral-950">
+      <nav className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 sm:px-6">
+        <Brand onClick={() => setMenu(false)} />
+        <div className="mr-4 hidden gap-6 lg:flex">
+          {LINKS.map(([label, to]) => (
             <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === "/"}
-              className={linkClass}
-              onClick={goTop}
+              key={to}
+              to={to}
+              end={to === "/"}
+              className={({ isActive }) =>
+                `border-b-2 border-transparent text-sm font-bold transition hover:border-amber-200 ${isActive ? "border-amber-200 text-amber-200" : ""}`
+              }
             >
-              {item.label}
+              {label}
             </NavLink>
           ))}
         </div>
-
-        <div className="flex items-center gap-2">
-          <a
-            href={whatsapp("سلام، یک سؤال درباره موترها داشتم.")}
-            target="_blank"
-            rel="noreferrer"
-            className={`${btnGold} hidden md:inline-flex`}
-          >
-            واتساپ
-          </a>
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-label={open ? "بستن منو" : "باز کردن منو"}
-            className={`grid h-10 w-10 place-items-center rounded-xl border md:hidden ${
-              light ? "border-white/30 text-white" : "border-ink/15 text-ink"
-            }`}
-          >
-            <span className="text-lg leading-none">{open ? "✕" : "☰"}</span>
-          </button>
+        <div className="mr-auto hidden md:block w-72">
+          <SearchBar onSearch={() => setMenu(false)} />
         </div>
+        <Link to="/contact" className="hidden rounded-full bg-amber-200 px-5 py-2.5 text-sm font-bold text-neutral-950 transition hover:bg-amber-100 active:scale-95 sm:inline-block">
+          تماس با ما
+        </Link>
+        <button onClick={() => setMenu(!menu)} aria-expanded={menu} className="rounded-full border border-neutral-700 px-4 py-2 text-sm font-bold lg:hidden">
+          {menu ? "بستن" : "منو"}
+        </button>
       </nav>
-
-      {open && (
-        <div className="border-t border-ink/10 bg-cream px-5 pb-6 pt-3 md:hidden">
-          <div className="flex flex-col">
-            {NAV.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === "/"}
-                onClick={() => {
-                  setOpen(false);
-                  goTop();
-                }}
-                className={({ isActive }) =>
-                  `border-b border-ink/5 py-3.5 text-lg font-medium ${
-                    isActive ? "text-gold" : "text-ink/80"
-                  }`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
+      <div className={`overflow-hidden transition-all duration-300 lg:hidden ${menu ? "max-h-80 visible" : "max-h-0 invisible"}`}>
+        <div className="flex flex-col gap-3 px-4 pb-4">
+          <div className="md:hidden">
+            <SearchBar onSearch={() => setMenu(false)} />
           </div>
-          <a
-            href={whatsapp("سلام، یک سؤال درباره موترها داشتم.")}
-            target="_blank"
-            rel="noreferrer"
-            className={`${btnGold} mt-5 w-full`}
-          >
-            تماس در واتساپ
-          </a>
+          {LINKS.map(([label, to]) => (
+            <NavLink key={to} to={to} end={to === "/"} onClick={() => setMenu(false)} className="text-right font-bold">
+              {label}
+            </NavLink>
+          ))}
+          <Link to="/contact" onClick={() => setMenu(false)} className="rounded-full bg-amber-200 px-5 py-2.5 text-center text-sm font-bold text-neutral-950 sm:hidden">
+            تماس با ما
+          </Link>
         </div>
-      )}
+      </div>
     </header>
   );
 }

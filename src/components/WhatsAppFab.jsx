@@ -1,22 +1,18 @@
-import { whatsapp } from "../data/site";
+import site from "../data/site.json";
+import { whatsapp } from "../lib/format";
 
 export default function WhatsAppFab() {
   return (
     <a
-      href={whatsapp("سلام، می‌خواهم درباره موترها معلومات بگیرم.")}
+      href={whatsapp("سلام، برای پرسش درباره محصولات 313-SHARIFI پیام می‌دهم.", site.contact.whatsapp)}
       target="_blank"
       rel="noreferrer"
-      aria-label="گفتگو در واتساپ"
-      className="group fixed bottom-5 left-5 z-40 flex items-center gap-3"
+      aria-label="تماس از طریق واتساپ"
+      className="fixed bottom-5 left-5 z-30 grid h-12 w-12 place-items-center rounded-full border border-amber-200 bg-neutral-950 text-amber-200 shadow-xl transition hover:bg-amber-200 hover:text-neutral-950 active:scale-95"
     >
-      <span className="grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-xl shadow-black/25 ring-4 ring-white/20 transition duration-300 group-hover:scale-105">
-        <svg viewBox="0 0 32 32" fill="currentColor" className="h-7 w-7" aria-hidden="true">
-          <path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 1 0 16 3Zm0 23.6c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4 1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2s-.8 1-.9 1.2c-.2.2-.3.2-.6.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.5.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.3c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.6 5.7 5 2.9 1.1 3.5.9 4.1.9.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.2-.5-.4Z" />
-        </svg>
-      </span>
-      <span className="hidden rounded-full bg-ink px-4 py-2 text-sm font-bold text-cream shadow-lg md:block">
-        واتساپ
-      </span>
+      <svg viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6">
+        <path d="M12.04 2a10 10 0 0 0-8.59 15.02L2 22l5.12-1.4A10 10 0 1 0 12.04 2Zm0 18.18a8.15 8.15 0 0 1-4.15-1.14l-.3-.18-3.03.83.81-2.95-.2-.31a8.17 8.17 0 1 1 6.87 3.75Zm4.48-6.11c-.25-.13-1.46-.72-1.69-.8-.23-.08-.4-.13-.57.13-.17.25-.65.8-.8.96-.15.17-.3.19-.55.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.25-1.5-1.4-1.75-.15-.25-.02-.38.11-.51.12-.11.25-.3.38-.45.13-.15.17-.25.25-.42.08-.17.04-.32-.02-.45-.06-.13-.57-1.38-.78-1.89-.2-.5-.41-.43-.57-.44l-.48-.01c-.17 0-.45.06-.68.32-.23.25-.88.86-.88 2.1s.9 2.43 1.03 2.6c.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.29Z" />
+      </svg>
     </a>
   );
 }

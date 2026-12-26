@@ -1,36 +1,23 @@
 import { useEffect, useRef, useState } from "react";
 
-export default function Reveal({ children, delay = 0, className = "" }) {
+export default function Reveal({ children, delay = 0 }) {
   const ref = useRef(null);
-  const [show, setShow] = useState(false);
-
+  const [on, setOn] = useState(false);
   useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShow(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.15 },
-    );
-
-    io.observe(node);
-    return () => io.disconnect();
+    const o = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        setOn(true);
+        o.disconnect();
+      }
+    }, { threshold: 0.1 });
+    o.observe(ref.current);
+    return () => o.disconnect();
   }, []);
-
   return (
     <div
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`transition duration-1000 ease-out motion-reduce:transition-none ${
-        show
-          ? "translate-y-0 opacity-100"
-          : "translate-y-12 opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100"
-      } ${className}`}
+      className={`h-full transition duration-700 ${on ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
     >
       {children}
     </div>

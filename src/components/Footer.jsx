@@ -1,90 +1,80 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  ADDRESS,
-  EMAIL,
-  HOURS,
-  NAV,
-  PHONE,
-  PHONE_DISPLAY,
-  SHOP,
-  TAGLINE,
-  whatsapp,
-} from "../data/site";
+import site from "../data/site.json";
+import { whatsapp } from "../lib/format";
+import { useShop } from "../context/shop";
+import Brand from "./Brand";
 
 export default function Footer() {
+  const { notify } = useShop();
+  const [email, setEmail] = useState("");
+  const [joined, setJoined] = useState(false);
+  const subscribe = (e) => {
+    e.preventDefault();
+    if (!/\S+@\S+\.\S+/.test(email)) {
+      notify("لطفاً ایمیل معتبر وارد کنید");
+      return;
+    }
+    try {
+      localStorage.setItem("313sharifi_subscriber", email);
+    } catch {
+      setJoined(true);
+    }
+    setJoined(true);
+  };
+
   return (
-    <footer className="bg-ink text-cream/70">
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-2 lg:grid-cols-4">
-        <div className="lg:col-span-2">
-          <Link to="/" className="flex items-center gap-3">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-gold font-display text-lg font-black text-ink">
-              آ
-            </span>
-            <span className="font-display text-xl font-black text-cream">
-              {SHOP}
-              <span className="text-gold">.</span>
-            </span>
-          </Link>
-          <p className="mt-5 max-w-sm leading-8">{TAGLINE}. موترهای بررسی‌شده، اسناد شفاف و تماس مستقیم بدون واسطه.</p>
+    <footer id="contact" className="bg-black/70 px-4 py-14 text-white sm:px-6">
+      <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-3">
+        <div>
+          <Brand />
+          <p className="mt-3 text-neutral-400">{site.tagline}</p>
+          <p className="mt-2 text-sm text-neutral-400">{site.contact.phone}</p>
+          <p className="mt-1 text-sm text-neutral-400">{site.contact.email}</p>
+          <p className="mt-1 text-sm text-neutral-400">{site.contact.address}</p>
           <a
-            href={whatsapp("سلام، می‌خواهم درباره موترها معلومات بگیرم.")}
+            href={whatsapp("سلام، می‌خواهم درباره محصولات 313-SHARIFI اطلاعات بگیرم.", site.contact.whatsapp)}
             target="_blank"
             rel="noreferrer"
-            className="mt-6 inline-flex rounded-full bg-gold px-6 py-3 text-sm font-bold text-ink transition hover:bg-gold-light"
+            className="mt-4 inline-block rounded-full border border-neutral-700 px-5 py-2 text-sm font-bold transition hover:border-amber-200 hover:text-amber-200"
           >
-            پیام در واتساپ
+            گفتگو در واتساپ
           </a>
         </div>
 
         <div>
-          <h3 className="font-display text-sm font-bold text-cream">
-            صفحات
-          </h3>
-          <ul className="mt-5 space-y-3">
-            {NAV.map((item) => (
-              <li key={item.to}>
-                <Link to={item.to} className="transition hover:text-gold">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <p className="display text-lg font-bold">پیوندها</p>
+          <div className="mt-4 flex flex-col gap-2 text-sm text-neutral-400">
+            <Link to="/" className="transition hover:text-amber-200">خانه</Link>
+            <Link to="/collection" className="transition hover:text-amber-200">مجموعه محصولات</Link>
+            <Link to="/collection?category=Cables%20%26%20Accessories" className="transition hover:text-amber-200">کابل و لوازم جانبی</Link>
+            <Link to="/about" className="transition hover:text-amber-200">درباره ما</Link>
+            <Link to="/contact" className="transition hover:text-amber-200">تماس با ما</Link>
+          </div>
         </div>
 
         <div>
-          <h3 className="font-display text-sm font-bold text-cream">
-            تماس
-          </h3>
-          <ul className="mt-5 space-y-3">
-            <li>{ADDRESS}</li>
-            <li>
-              <a href={`tel:+${PHONE}`} dir="ltr" className="inline-block transition hover:text-gold">
-                {PHONE_DISPLAY}
-              </a>
-            </li>
-            <li>
-              <a href={`mailto:${EMAIL}`} dir="ltr" className="inline-block break-all transition hover:text-gold">
-                {EMAIL}
-              </a>
-            </li>
-            <li>{HOURS}</li>
-          </ul>
+          <p className="font-bold">{site.footer.newsletter}</p>
+          {joined ? (
+            <p className="rise mt-3 text-amber-200">{site.footer.newsletterSuccess}</p>
+          ) : (
+            <form onSubmit={subscribe} className="mt-3 flex gap-2">
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="ایمیل شما"
+                aria-label="ایمیل شما"
+                className="min-w-0 flex-1 rounded-full bg-neutral-900 px-5 py-3 text-stone-100 outline-none focus:ring-4 focus:ring-amber-200"
+              />
+              <button type="submit" className="rounded-full bg-amber-200 px-5 font-bold text-stone-950">عضویت</button>
+            </form>
+          )}
+          <p className="mt-4 text-xs text-neutral-500">{site.contact.hours}</p>
         </div>
       </div>
-
-      <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 py-6 text-sm text-cream/50 sm:flex-row">
-          <p>
-            © {new Date().getFullYear()} {SHOP}. تمام حقوق محفوظ است.
-          </p>
-          <button
-            type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="transition hover:text-gold"
-          >
-            بازگشت به بالا ↑
-          </button>
-        </div>
+      <div className="mx-auto mt-10 max-w-7xl border-t border-neutral-800 pt-6 text-xs text-neutral-500">
+        © {new Date().getFullYear()} {site.name}. {site.footer.rights}
       </div>
     </footer>
   );

@@ -19,5 +19,5 @@ export const onImgError = (e) => {
 
 export const money = (n) => `AFN ${toFa(n.toLocaleString("en-US"))}`;
 
-export const whatsapp = (text, phone = "93777313313") =>
+export const whatsapp = (text, phone = "93796353616") =>
   `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
